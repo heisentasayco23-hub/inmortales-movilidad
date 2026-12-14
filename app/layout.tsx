@@ -20,9 +20,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Inmortales Movilidad Académica — Universidad Autónoma de Ica",
+  title: "UAI Global 2027 — Movilidad Académica | Universidad Autónoma de Ica",
   description:
-    "Sistema de gestión de convocatorias internacionales para estudiantes de la Universidad Autónoma de Ica.",
+    "Sistema web de gestión de movilidad académica nacional e internacional. Convocatorias 2027, calculadora de presupuesto, semáforo de viaje y derivaciones inclusivas.",
 };
 
 export default async function RootLayout({
@@ -57,7 +57,7 @@ export default async function RootLayout({
                 />
               </div>
               <span className="hidden sm:inline text-white font-semibold">
-                Inmortales
+                UAI Global 2027
               </span>
             </Link>
 

@@ -14,6 +14,16 @@ type Convocatoria = {
   homologacion: number;
 };
 
+const APOYOS = [
+  "Ninguna",
+  "Accesibilidad física / motora",
+  "Baja visión o ceguera",
+  "Baja audición o sordera",
+  "Apoyo de lectura / intérprete de señas",
+  "Tiempo adicional en evaluaciones",
+  "Adaptación de materiales",
+];
+
 export default function PostularForm() {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -26,6 +36,7 @@ export default function PostularForm() {
   const [convocatoriaId, setConvocatoriaId] = useState(
     convocatoriaIdParam ?? ""
   );
+  const [apoyo, setApoyo] = useState("Ninguna");
   const [errores, setErrores] = useState<Record<string, string>>({});
   const [mensaje, setMensaje] = useState("");
   const [enviando, setEnviando] = useState(false);
@@ -79,7 +90,7 @@ export default function PostularForm() {
       const res = await fetch("/api/postulaciones", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(parsed.data),
+        body: JSON.stringify({ ...parsed.data, apoyo }),
       });
 
       const data = await res.json();
@@ -106,76 +117,111 @@ export default function PostularForm() {
 
   return (
     <div className="max-w-lg mx-auto p-6">
-      <h1 className="text-2xl font-bold mb-6">Nueva postulación</h1>
+      <h1 className="text-2xl font-bold mb-1 text-[#0F3D91]">
+        Nueva postulación 2027
+      </h1>
+      <p className="text-xs text-[#64748B] mb-6">
+        Formulario de 7 campos · Sin contraseña · Datos protegidos por Ley 29733
+      </p>
 
       {mensaje && (
-        <div className="bg-green-100 text-green-800 p-3 rounded mb-4">
+        <div className="bg-green-100 text-green-800 p-3 rounded mb-4 border border-green-300">
           {mensaje}
         </div>
       )}
 
       <form onSubmit={handleSubmit} className="grid gap-4">
         <div>
-          <label className="block text-sm font-medium mb-1">Nombre</label>
+          <label htmlFor="nombre" className="block text-sm font-medium mb-1">
+            Nombre completo
+          </label>
           <input
+            id="nombre"
             type="text"
             value={nombre}
             onChange={(e) => setNombre(e.target.value)}
-            className="w-full border rounded px-3 py-2"
+            className="w-full border border-[#E2E8F0] rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#0F3D91]"
           />
           {errores.nombre && (
-            <p className="text-red-600 text-sm mt-1">{errores.nombre}</p>
+            <p className="text-[#C8102E] text-sm mt-1">{errores.nombre}</p>
           )}
         </div>
 
         <div>
-          <label className="block text-sm font-medium mb-1">Correo</label>
+          <label htmlFor="correo" className="block text-sm font-medium mb-1">
+            Correo institucional
+          </label>
           <input
+            id="correo"
             type="email"
             value={correo}
             onChange={(e) => setCorreo(e.target.value)}
-            className="w-full border rounded px-3 py-2"
+            className="w-full border border-[#E2E8F0] rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#0F3D91]"
           />
           {errores.correo && (
-            <p className="text-red-600 text-sm mt-1">{errores.correo}</p>
+            <p className="text-[#C8102E] text-sm mt-1">{errores.correo}</p>
           )}
         </div>
 
         <div>
-          <label className="block text-sm font-medium mb-1">Ciclo</label>
+          <label htmlFor="ciclo" className="block text-sm font-medium mb-1">
+            Ciclo actual (1–10)
+          </label>
           <input
+            id="ciclo"
             type="number"
             value={ciclo}
             onChange={(e) => setCiclo(e.target.value)}
-            className="w-full border rounded px-3 py-2"
+            className="w-full border border-[#E2E8F0] rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#0F3D91]"
           />
           {errores.ciclo && (
-            <p className="text-red-600 text-sm mt-1">{errores.ciclo}</p>
+            <p className="text-[#C8102E] text-sm mt-1">{errores.ciclo}</p>
           )}
         </div>
 
         <div>
-          <label className="block text-sm font-medium mb-1">
-            Convocatoria
+          <label htmlFor="convocatoria" className="block text-sm font-medium mb-1">
+            Convocatoria 2027
           </label>
           <select
+            id="convocatoria"
             value={convocatoriaId}
             onChange={(e) => setConvocatoriaId(e.target.value)}
-            className="w-full border rounded px-3 py-2"
+            className="w-full border border-[#E2E8F0] rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#0F3D91]"
           >
             <option value="">Selecciona una...</option>
             {convocatorias.map((c) => (
               <option key={c.id} value={c.id}>
-                {c.universidad.nombre} — {c.universidad.pais.nombre} (
-                {c.nivel})
+                {c.universidad.nombre} — {c.universidad.pais.nombre} ({c.nivel})
               </option>
             ))}
           </select>
           {errores.convocatoriaId && (
-            <p className="text-red-600 text-sm mt-1">
+            <p className="text-[#C8102E] text-sm mt-1">
               {errores.convocatoriaId}
             </p>
           )}
+        </div>
+
+        <div>
+          <label htmlFor="apoyo" className="block text-sm font-medium mb-1">
+            Necesidad de apoyo / accesibilidad (Ley 29973)
+          </label>
+          <select
+            id="apoyo"
+            value={apoyo}
+            onChange={(e) => setApoyo(e.target.value)}
+            className="w-full border border-[#E2E8F0] rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#0F3D91]"
+          >
+            {APOYOS.map((a) => (
+              <option key={a} value={a}>
+                {a}
+              </option>
+            ))}
+          </select>
+          <p className="text-xs text-[#64748B] mt-1">
+            No requiere diagnóstico clínico. El sistema deriva la gestión al área responsable.
+          </p>
         </div>
 
         {resultadoElegibilidad && (
@@ -186,13 +232,13 @@ export default function PostularForm() {
         )}
 
         {errores.general && (
-          <p className="text-red-600 text-sm">{errores.general}</p>
+          <p className="text-[#C8102E] text-sm">{errores.general}</p>
         )}
 
         <button
           type="submit"
           disabled={enviando}
-          className="bg-blue-600 text-white py-2 rounded hover:bg-blue-700 disabled:opacity-50"
+          className="btn-primario w-full disabled:opacity-50"
         >
           {enviando ? "Enviando..." : "Enviar postulación"}
         </button>
