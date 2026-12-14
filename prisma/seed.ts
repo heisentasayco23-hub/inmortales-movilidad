@@ -9,6 +9,7 @@ async function main() {
   await prisma.costoReferencia.deleteMany();
   await prisma.universidad.deleteMany();
   await prisma.pais.deleteMany();
+  await prisma.usuario.deleteMany();
 
   const espana = await prisma.pais.create({
     data: { nombre: "España", moneda: "EUR" },
@@ -118,7 +119,14 @@ async function main() {
     ],
   });
 
-  console.log("Seed completado: 3 países, 4 universidades, 4 convocatorias");
+  await prisma.usuario.createMany({
+    data: [
+      { correo: "estudiante@uai.edu.pe", rol: "estudiante", nombre: "Estudiante Demo" },
+      { correo: "admin@uai.edu.pe", rol: "administrador", nombre: "Admin Demo" },
+    ],
+  });
+
+  console.log("Seed completado: 3 países, 4 universidades, 4 convocatorias, 2 usuarios");
 }
 
 main()

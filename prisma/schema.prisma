@@ -71,3 +71,11 @@ model Postulacion {
   estado         String   @default("enviada")
   creadoEn       DateTime @default(now())
 }
+
+model Usuario {
+  id       String   @id @default(cuid())
+  correo   String   @unique
+  nombre   String
+  rol      String   @default("estudiante") // estudiante | administrador
+  creadoEn DateTime @default(now())
+}

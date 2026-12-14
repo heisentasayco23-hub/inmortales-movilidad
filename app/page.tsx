@@ -10,21 +10,32 @@ export default async function HomePage() {
 
   return (
     <div className="max-w-3xl mx-auto p-6 text-center">
-      <h1 className="text-3xl font-bold mt-20">
+      <div className="mt-14 mb-4">
+        <span className="badge-destacado">
+          Universidad Autónoma de Ica · UAI
+        </span>
+      </div>
+      <h1 className="text-3xl sm:text-4xl font-bold text-[#0F3D91]">
         Sistema de Movilidad Académica
       </h1>
-      <p className="text-gray-600 mt-4">
-        Encuentra convocatorias internacionales, calcula costos y postula.
+      <p className="text-[#64748B] mt-4 text-base max-w-xl mx-auto">
+        Centraliza convocatorias internacionales, calcula costos estimados y
+        verifica tu elegibilidad académica antes de postular.
       </p>
-      <p className="text-sm text-gray-500 mt-2">
-        {total} convocatorias publicadas
-      </p>
-      <div className="mt-8 flex gap-4 justify-center">
-        <Link
-          href="/convocatorias"
-          className="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700"
-        >
+
+      <div className="mt-6 inline-flex items-center gap-2 bg-[#EEF3FA] border border-[#B2B2B2]/50 px-4 py-2 rounded-lg">
+        <span className="w-2.5 h-2.5 rounded-full bg-[#0F3D91]" aria-hidden="true" />
+        <p className="text-sm text-[#0F3D91] font-semibold">
+          {total} convocatorias publicadas
+        </p>
+      </div>
+
+      <div className="mt-8 flex gap-4 justify-center flex-wrap">
+        <Link href="/convocatorias" className="btn-primario">
           Ver convocatorias
+        </Link>
+        <Link href="/postular" className="btn-secundario">
+          Ir a postular
         </Link>
       </div>
     </div>
