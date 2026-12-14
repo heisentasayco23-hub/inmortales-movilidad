@@ -3,6 +3,7 @@ export const instant = false;
 import { prisma } from "@/lib/db";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import CalculadoraForm from "@/components/CalculadoraForm";
 
 export default async function ConvocatoriaDetallePage({
   params,
@@ -52,13 +53,15 @@ export default async function ConvocatoriaDetallePage({
 
         {costo && (
           <div className="border rounded p-4">
-            <h2 className="font-semibold mb-2">Costos estimados</h2>
+            <h2 className="font-semibold mb-2">Costos referenciales</h2>
             <p>Pasaje: ${costo.pasajeMin} - ${costo.pasajeMax}</p>
             <p>Alojamiento/mes: ${costo.alojamientoMes}</p>
             <p>Alimentación/mes: ${costo.alimentacionMes}</p>
             <p>Visa: ${costo.visa} · Seguro: ${costo.seguro}</p>
           </div>
         )}
+
+        {costo && <CalculadoraForm paisId={convocatoria.universidad.paisId} />}
 
         <Link
           href={`/postular?convocatoriaId=${convocatoria.id}`}

@@ -1,14 +1,17 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { postulacionSchema } from "@/lib/schemas/postulacion";
+import { evaluarElegibilidad } from "@/lib/domain/elegibilidad";
+import { Semaforo } from "@/components/Semaforo";
 
 type Convocatoria = {
   id: string;
   universidad: { nombre: string; pais: { nombre: string } };
   nivel: string;
   cicloMinimo: number;
+  homologacion: number;
 };
 
 export default function PostularForm() {
@@ -33,6 +36,22 @@ export default function PostularForm() {
       .then((data) => setConvocatorias(data))
       .catch(() => {});
   }, []);
+
+  const convocatoriaSeleccionada = useMemo(
+    () => convocatorias.find((c) => c.id === convocatoriaId),
+    [convocatorias, convocatoriaId]
+  );
+
+  const resultadoElegibilidad = useMemo(() => {
+    if (!convocatoriaSeleccionada || !ciclo) return null;
+    const cicloNum = Number(ciclo);
+    if (isNaN(cicloNum)) return null;
+    return evaluarElegibilidad({
+      ciclo: cicloNum,
+      cicloMinimo: convocatoriaSeleccionada.cicloMinimo,
+      homologacion: convocatoriaSeleccionada.homologacion,
+    });
+  }, [convocatoriaSeleccionada, ciclo]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -77,7 +96,7 @@ export default function PostularForm() {
       }
 
       setMensaje("Postulación enviada correctamente.");
-      setTimeout(() => router.push("/convocatorias"), 1500);
+      setTimeout(() => router.push("/postulaciones"), 1500);
     } catch {
       setErrores({ general: "Error de conexión. Intenta nuevamente." });
     } finally {
@@ -158,6 +177,13 @@ export default function PostularForm() {
             </p>
           )}
         </div>
+
+        {resultadoElegibilidad && (
+          <Semaforo
+            permite={resultadoElegibilidad.permite}
+            bloqueos={resultadoElegibilidad.bloqueos}
+          />
+        )}
 
         {errores.general && (
           <p className="text-red-600 text-sm">{errores.general}</p>
