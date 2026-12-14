@@ -1,0 +1,73 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Pais {
+  id            String   @id @default(cuid())
+  nombre        String   @unique
+  moneda        String
+  universidades Universidad[]
+  costos        CostoReferencia[]
+}
+
+model Universidad {
+  id             String   @id @default(cuid())
+  nombre         String
+  paisId         String
+  pais           Pais     @relation(fields: [paisId], references: [id])
+  tipo           String   @default("internacional")
+  estado         String   @default("activo")
+  convocatorias  Convocatoria[]
+  homologaciones Homologacion[]
+}
+
+model Convocatoria {
+  id            String   @id @default(cuid())
+  universidadId String
+  universidad   Universidad @relation(fields: [universidadId], references: [id])
+  semestre      String
+  nivel         String
+  cicloMinimo   Int      @default(6)
+  fechaInicio   DateTime
+  fechaFin      DateTime
+  vacantes      Int      @default(10)
+  estado        String   @default("publicada")
+  postulaciones Postulacion[]
+}
+
+model CostoReferencia {
+  id              String  @id @default(cuid())
+  paisId          String
+  pais            Pais    @relation(fields: [paisId], references: [id])
+  ciudad          String
+  pasajeMin       Float
+  pasajeMax       Float
+  alojamientoMes  Float
+  alimentacionMes Float
+  visa            Float   @default(0)
+  seguro          Float
+}
+
+model Homologacion {
+  id            String @id @default(cuid())
+  universidadId String
+  universidad   Universidad @relation(fields: [universidadId], references: [id])
+  carrera       String
+  porcentaje    Int
+}
+
+model Postulacion {
+  id             String   @id @default(cuid())
+  nombre         String
+  correo         String
+  ciclo          Int
+  convocatoriaId String
+  convocatoria   Convocatoria @relation(fields: [convocatoriaId], references: [id])
+  estado         String   @default("enviada")
+  creadoEn       DateTime @default(now())
+}
