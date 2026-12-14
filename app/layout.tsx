@@ -7,6 +7,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { cookies } from "next/headers";
 import { verificar } from "@/lib/auth";
+import { BotonLogout } from "@/components/BotonLogout";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -90,9 +91,12 @@ export default async function RootLayout({
               )}
 
               {sesion ? (
-                <span className="bg-white text-[#0F3D91] px-3 py-1 rounded-full text-xs font-bold uppercase border border-[#B2B2B2]">
-                  {sesion.rol}
-                </span>
+                <div className="flex items-center gap-2">
+                  <span className="bg-white text-[#0F3D91] px-3 py-1 rounded-full text-xs font-bold uppercase border border-[#B2B2B2]">
+                    {sesion.rol}
+                  </span>
+                  <BotonLogout />
+                </div>
               ) : (
                 <Link
                   href="/login"
